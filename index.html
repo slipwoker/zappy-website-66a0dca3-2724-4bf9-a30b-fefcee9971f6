@@ -1,0 +1,1654 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="index, follow">
+    <title>tesla model y — יוניפרטס חלקים</title>
+    <meta name="description" content="יוניפרטס חלקים – הפלטפורמה הישראלית המובילה לחלקי חילוף לרכב. חלקים מקוריים ואחריות לטסלה מודל Y, מודל X ועוד. הזמן עכשיו ותקבל במהירות!">
+    <meta name="keywords" content="tesla model y, חלקי חילוף לרכב, חלקים מקוריים, יוניפרטס חלקים, חנות חלקים אונליין">
+    
+    <!-- Favicons -->
+    <link rel="icon" type="image/x-icon" href="/assets/favicon.ico">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48x48.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192x192.png">
+    <link rel="icon" type="image/png" sizes="512x512" href="/assets/favicon-512x512.png">
+    <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+    <!-- Zappy Analytics -->
+<script>
+(function() {
+  'use strict';
+  
+  // Configuration
+  var config = {
+    websiteId: '66a0dca3-2724-4bf9-a30b-fefcee9971f6',
+    apiUrl: 'https://api.zappy5.com/api/analytics/track',
+    sessionDuration: 30 * 60 * 1000, // 30 minutes
+    visitorDuration: 30 * 24 * 60 * 60 * 1000, // 30 days
+    trackPageViews: true,
+    trackClicks: true,
+    trackFormSubmissions: true
+  };
+  
+  // Generate or retrieve persistent visitor ID (30 days)
+  function getVisitorId() {
+    var visitorKey = 'zappy_visitor_' + config.websiteId;
+    var visitor = null;
+    
+    try {
+      visitor = localStorage.getItem(visitorKey);
+      if (visitor) {
+        var visitorData = JSON.parse(visitor);
+        var now = Date.now();
+        
+        // Check if visitor ID is still valid (30 days)
+        if (now - visitorData.created < config.visitorDuration) {
+          // Update last seen timestamp
+          visitorData.lastSeen = now;
+          localStorage.setItem(visitorKey, JSON.stringify(visitorData));
+          return visitorData.id;
+        }
+      }
+    } catch (e) {
+      console.warn('Zappy Analytics: LocalStorage not available');
+    }
+    
+    // Generate new visitor ID
+    var newVisitorId = 'zv_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9);
+    
+    try {
+      localStorage.setItem(visitorKey, JSON.stringify({
+        id: newVisitorId,
+        created: Date.now(),
+        lastSeen: Date.now()
+      }));
+    } catch (e) {
+      // Continue without local storage
+    }
+    
+    return newVisitorId;
+  }
+  
+  // Generate or retrieve session ID (30 minutes)
+  function getSessionId() {
+    var sessionKey = 'zappy_session_' + config.websiteId;
+    var session = null;
+    
+    try {
+      session = sessionStorage.getItem(sessionKey);
+      if (session) {
+        var sessionData = JSON.parse(session);
+        var now = Date.now();
+        
+        // Check if session is still valid
+        if (now - sessionData.timestamp < config.sessionDuration) {
+          // Update timestamp
+          sessionData.timestamp = now;
+          sessionStorage.setItem(sessionKey, JSON.stringify(sessionData));
+          return sessionData.id;
+        }
+      }
+    } catch (e) {
+      console.warn('Zappy Analytics: SessionStorage not available');
+    }
+    
+    // Generate new session ID
+    var newSessionId = 'zs_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9);
+    
+    try {
+      sessionStorage.setItem(sessionKey, JSON.stringify({
+        id: newSessionId,
+        timestamp: Date.now()
+      }));
+    } catch (e) {
+      // Continue without session storage
+    }
+    
+    return newSessionId;
+  }
+  
+  var visitorId = getVisitorId();
+  var sessionId = getSessionId();
+  
+  // Track an event
+  function trackEvent(eventType, data) {
+    data = data || {};
+    
+    var eventData = {
+      website_id: config.websiteId,
+      event_type: eventType,
+      page_path: window.location.pathname,
+      referrer: document.referrer || 'direct',
+      visitor_id: visitorId,
+      session_id: sessionId,
+      metadata: data
+    };
+    
+    // Use sendBeacon if available (better for page unload events)
+    if (navigator.sendBeacon) {
+      var blob = new Blob([JSON.stringify(eventData)], { type: 'application/json' });
+      navigator.sendBeacon(config.apiUrl, blob);
+    } else {
+      // Fallback to fetch
+      fetch(config.apiUrl, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(eventData),
+        keepalive: true
+      }).catch(function(error) {
+        console.warn('Zappy Analytics: Failed to track event', error);
+      });
+    }
+  }
+  
+  // Track page view
+  if (config.trackPageViews) {
+    trackEvent('pageview', {
+      title: document.title,
+      url: window.location.href
+    });
+  }
+  
+  // Track clicks on important elements
+  if (config.trackClicks) {
+    document.addEventListener('click', function(e) {
+      var target = e.target;
+      
+      // Track button clicks (counted as actions)
+      if (target.tagName === 'BUTTON' || target.closest('button')) {
+        var button = target.tagName === 'BUTTON' ? target : target.closest('button');
+        trackEvent('click', {
+          element: 'button',
+          text: button.textContent.trim().substring(0, 100),
+          id: button.id || null,
+          class: button.className || null
+        });
+      }
+      
+      // Track link clicks (navigation - not counted as actions)
+      else if (target.tagName === 'A' || target.closest('a')) {
+        var link = target.tagName === 'A' ? target : target.closest('a');
+        trackEvent('navigation', {
+          element: 'link',
+          text: link.textContent.trim().substring(0, 100),
+          href: link.href,
+          external: link.hostname !== window.location.hostname
+        });
+      }
+    }, true);
+  }
+  
+  // Track form submissions
+  if (config.trackFormSubmissions) {
+    document.addEventListener('submit', function(e) {
+      var form = e.target;
+      
+      trackEvent('form_submit', {
+        form_id: form.id || null,
+        form_name: form.name || null,
+        form_action: form.action || null,
+        form_method: form.method || 'GET'
+      });
+    }, true);
+  }
+  
+  // Track time on page (send on page unload)
+  var pageLoadTime = Date.now();
+  
+  window.addEventListener('beforeunload', function() {
+    var timeOnPage = Math.floor((Date.now() - pageLoadTime) / 1000); // in seconds
+    
+    trackEvent('page_unload', {
+      time_on_page: timeOnPage,
+      page_path: window.location.pathname
+    });
+  });
+  
+  // Expose tracking function globally for custom events
+  window.zappyAnalytics = {
+    track: trackEvent,
+    getVisitorId: function() { return visitorId; },
+    getSessionId: function() { return sessionId; }
+  };
+  
+})();
+</script>
+<!-- End Zappy Analytics -->
+    <meta property="og:title" content="tesla model y — יוניפרטס חלקים">
+    <meta property="og:description" content="יוניפרטס חלקים – הפלטפורמה הישראלית המובילה לחלקי חילוף לרכב. חלקים מקוריים ואחריות לטסלה מודל Y, מודל X ועוד. הזמן עכשיו ותקבל במהירות!">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="tesla model y — יוניפרטס חלקים">
+    <meta name="twitter:description" content="יוניפרטס חלקים – הפלטפורמה הישראלית המובילה לחלקי חילוף לרכב. חלקים מקוריים ואחריות לטסלה מודל Y, מודל X ועוד. הזמן עכשיו ותקבל במהירות!">
+    <meta property="og:type" content="website">
+  <meta property="og:locale" content="he_IL">
+  
+  
+  
+  
+  
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    .skip-link { position: absolute; top: 0; left: 0; transform: translateY(-200%); padding: 12px 18px; background: var(--bg-dark, #1a1a1a); color: var(--text-light, #fff); font-weight: 600; border-radius: 0 0 8px 0; z-index: 10000; }
+    .skip-link:focus { transform: none; outline: 2px solid var(--ring, #fff); outline-offset: 2px; }
+    :focus-visible { outline: 2px solid var(--ring, currentColor); outline-offset: 3px; }
+  </style>
+
+
+  
+    <!-- Favicons -->
+    <link rel="icon" type="image/x-icon" href="/assets/favicon.ico">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48x48.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192x192.png">
+    <link rel="icon" type="image/png" sizes="512x512" href="/assets/favicon-512x512.png">
+    <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+    <!-- Cookie Consent -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/vanilla-cookieconsent@3/dist/cookieconsent.css">
+    <script src="https://cdn.jsdelivr.net/npm/vanilla-cookieconsent@3/dist/cookieconsent.umd.js"></script>
+    <!-- Mickidum Accessibility Toolbar -->
+    <script src="https://cdn.jsdelivr.net/gh/mickidum/acc_toolbar/acctoolbar/acctoolbar.min.js"></script>
+    <link rel="stylesheet" href="/styles.css">
+    <script>window.ZAPPY_WEBSITE_ID = "66a0dca3-2724-4bf9-a30b-fefcee9971f6"; window.ZAPPY_API_BASE = "https://api.zappy5.com";</script>
+
+    <style id="zappy-dropdown-submenu-styles">
+      /* ========== DESKTOP DROPDOWN SUBMENU STYLES ========== */
+      /* Base styles for dropdown submenus - parent must be positioned */
+      .nav-menu li:has(.sub-menu), nav li:has(.sub-menu), .navbar li:has(.sub-menu), #navMenu li:has(.sub-menu) { position: relative; }
+      /* Submenu base - hidden by default */
+      .nav-menu .sub-menu, nav .sub-menu, .navbar .sub-menu, #navMenu .sub-menu { display: block !important; position: absolute !important; top: 100%; left: 0; min-width: 220px; background: white; border-radius: 8px; box-shadow: 0 8px 25px rgba(0,0,0,0.15); padding: 8px 0; opacity: 0; visibility: hidden; transform: translateY(10px); transition: all 0.3s ease; z-index: 1000; list-style: none; pointer-events: none; }
+      /* CRITICAL: Desktop hover styles to show dropdown */
+      .nav-menu li:hover > .sub-menu, nav li:hover > .sub-menu, .navbar li:hover > .sub-menu, #navMenu li:hover > .sub-menu { opacity: 1 !important; visibility: visible !important; transform: translateY(0) !important; pointer-events: auto !important; }
+      /* Submenu item styling */
+      .sub-menu li { list-style: none; margin: 0; padding: 0; }
+      .sub-menu a { display: block !important; padding: 10px 16px !important; color: var(--text-dark, #333) !important; font-weight: 500; text-decoration: none; white-space: nowrap; transition: background-color 0.2s; }
+      .sub-menu .zappy-nav-child > a { padding-left: 28px !important; font-size: 0.9em !important; opacity: 0.85 !important; }
+      [dir="rtl"] .sub-menu .zappy-nav-child > a, html[lang="he"] .sub-menu .zappy-nav-child > a, html[lang="ar"] .sub-menu .zappy-nav-child > a { padding-left: 10px !important; padding-right: 28px !important; }
+      .sub-menu .zappy-nav-parent > a { font-weight: 600 !important; }
+      .sub-menu a:hover { background-color: #f5f5f5; }
+      /* RTL (Hebrew/Arabic) dropdown positioning */
+      [dir="rtl"] .nav-menu .sub-menu, [dir="rtl"] nav .sub-menu, [dir="rtl"] .navbar .sub-menu, html[lang="he"] .nav-menu .sub-menu, html[lang="he"] nav .sub-menu, html[lang="he"] .navbar .sub-menu, html[lang="ar"] .nav-menu .sub-menu, html[lang="ar"] nav .sub-menu, html[lang="ar"] .navbar .sub-menu { left: auto !important; right: 0 !important; }
+      /* Hide empty dropdown menus (exclude catalog sub-menus that use <a> children instead of <li>) */
+      .sub-menu:empty, .sub-menu:not(:has(li:not(.zappy-hidden-menu-item))):not(:has(> a)), .sub-menu:not(:has(li)):not(:has(> a)) { display: none !important; opacity: 0 !important; visibility: hidden !important; pointer-events: none !important; }
+      /* Desktop: show submenu on Menu Group hover */
+      li:has(.menu-group-title):hover > .sub-menu { opacity: 1 !important; visibility: visible !important; transform: translateY(0) !important; pointer-events: auto !important; }
+      /* Menu Group title styling */
+      .nav-menu > li > .menu-group-title, #navMenu > li > .menu-group-title { display: inline-block; padding: 0.5rem 1rem; cursor: default; user-select: none; }
+      
+      /* ========== MOBILE SUBMENU STYLES ========== */
+      @media (max-width: 768px) {
+        .nav-menu .sub-menu, nav .sub-menu, .navbar .sub-menu, #navMenu .sub-menu { position: static !important; transform: none !important; box-shadow: none !important; background: transparent !important; max-height: 0; overflow: hidden; opacity: 0; visibility: hidden; transition: max-height 0.3s ease, opacity 0.3s ease; padding: 0 !important; border-radius: 0 !important; }
+        .navbar .sub-menu.mobile-expanded, .nav-menu .sub-menu.mobile-expanded, #navMenu .sub-menu.mobile-expanded { max-height: none !important; overflow-y: visible !important; opacity: 1 !important; visibility: visible !important; padding: 8px 0 8px 16px !important; }
+        [dir="rtl"] .sub-menu.mobile-expanded, html[lang="he"] .sub-menu.mobile-expanded { padding: 8px 16px 8px 0 !important; }
+        /* Disable hover behavior on mobile */
+        .nav-menu li:hover > .sub-menu, nav li:hover > .sub-menu, .navbar li:hover > .sub-menu, #navMenu li:hover > .sub-menu { opacity: 0; visibility: hidden; pointer-events: none; }
+        .nav-menu li > .sub-menu.mobile-expanded, nav li > .sub-menu.mobile-expanded, .navbar li > .sub-menu.mobile-expanded, #navMenu li > .sub-menu.mobile-expanded { opacity: 1 !important; visibility: visible !important; pointer-events: auto !important; }
+        .nav-menu li:has(.sub-menu), nav li:has(.sub-menu), .navbar li:has(.sub-menu), #navMenu li:has(.sub-menu) { display: flex !important; flex-wrap: wrap !important; align-items: center !important; position: relative !important; min-height: 44px !important; }
+        .nav-menu li:has(.sub-menu) > a, nav li:has(.sub-menu) > a, .navbar li:has(.sub-menu) > a, #navMenu li:has(.sub-menu) > a { flex: 1 !important; min-width: 0 !important; }
+        .nav-menu li:has(.sub-menu) > .menu-group-title, nav li:has(.sub-menu) > .menu-group-title, .navbar li:has(.sub-menu) > .menu-group-title, #navMenu li:has(.sub-menu) > .menu-group-title { flex: 1 !important; min-width: 0 !important; padding: 0 !important; line-height: inherit !important; }
+        .nav-menu li:has(.sub-menu) > .sub-menu, nav li:has(.sub-menu) > .sub-menu, .navbar li:has(.sub-menu) > .sub-menu, #navMenu li:has(.sub-menu) > .sub-menu { flex-basis: 100% !important; width: 100% !important; }
+        .nav-menu li:has(.sub-menu) > a [class*="chevron"], .nav-menu li:has(.sub-menu) > a [class*="arrow"], .nav-menu li:has(.sub-menu) > a .fa-chevron-down, .nav-menu li:has(.sub-menu) > a .fa-angle-down, nav li:has(.sub-menu) > a [class*="chevron"], nav li:has(.sub-menu) > a [class*="arrow"], #navMenu li:has(.sub-menu) > a [class*="chevron"], #navMenu li:has(.sub-menu) > a [class*="arrow"] { display: none !important; visibility: hidden !important; }
+        .mobile-submenu-toggle { display: flex !important; align-items: center !important; justify-content: center !important; width: 44px !important; height: auto !important; background: transparent !important; border: none !important; cursor: pointer !important; color: var(--text-light) !important; position: static !important; flex-shrink: 0 !important; align-self: stretch !important; z-index: 2 !important; padding: 0 !important; margin: 0 !important; }
+        .mobile-submenu-toggle::after { content: '' !important; width: 0 !important; height: 0 !important; border-left: 6px solid transparent !important; border-right: 6px solid transparent !important; border-top: 7px solid currentColor !important; transition: transform 0.3s ease !important; }
+        .mobile-submenu-toggle.expanded::after { transform: rotate(180deg) !important; }
+        .sub-menu a { padding: 10px 0 !important; display: block !important; color: var(--text-light) !important; white-space: normal !important; }
+        .sub-menu .zappy-nav-child > a { padding-left: 28px !important; font-size: 0.9em !important; opacity: 0.85 !important; }
+        [dir="rtl"] .sub-menu .zappy-nav-child > a, html[lang="he"] .sub-menu .zappy-nav-child > a, html[lang="ar"] .sub-menu .zappy-nav-child > a { padding-left: 0 !important; padding-right: 28px !important; }
+        .sub-menu .zappy-nav-parent > a { font-weight: 600 !important; }
+        .nav-menu.active, #navMenu.active { max-width: 100vw !important; overflow-x: hidden !important; box-sizing: border-box !important; }
+        .navbar .sub-menu li a, nav.navbar .sub-menu li a, .zappy-products-dropdown .sub-menu a { color: var(--text-light) !important; }
+      }
+      @media (min-width: 769px) { .mobile-submenu-toggle { display: none !important; } }
+    </style>
+
+    <style id="zappy-widget-visibility">
+      html[dir="rtl"] .whatsapp-float { right: 20px !important; left: auto !important; }
+      html[dir="ltr"] .whatsapp-float, html:not([dir]) .whatsapp-float { left: 20px !important; right: auto !important; }
+      html[dir="rtl"] #mic-access-tool-general-button, html[dir="rtl"] .mic-access-tool-general-button,
+      html[dir="rtl"] #mic-init-access-tool .mic-access-tool-general-button,
+      html[dir="rtl"] #mic-init-access-tool #mic-access-tool-general-button,
+      html[dir="rtl"] ._access-icon { left: 20px !important; right: auto !important; }
+      html[dir="ltr"] #mic-access-tool-general-button, html[dir="ltr"] .mic-access-tool-general-button,
+      html[dir="ltr"] #mic-init-access-tool .mic-access-tool-general-button,
+      html[dir="ltr"] #mic-init-access-tool #mic-access-tool-general-button,
+      html[dir="ltr"] ._access-icon,
+      html:not([dir]) #mic-access-tool-general-button, html:not([dir]) .mic-access-tool-general-button,
+      html:not([dir]) #mic-init-access-tool .mic-access-tool-general-button,
+      html:not([dir]) #mic-init-access-tool #mic-access-tool-general-button,
+      html:not([dir]) ._access-icon { right: 20px !important; left: auto !important; }
+      @media (max-width: 768px) { .whatsapp-float { display: flex !important; } }
+      @media (min-width: 769px) { .whatsapp-float { display: flex !important; } }
+      @media (max-width: 768px) {
+        #mic-access-tool-general-button, .mic-access-tool-general-button,
+        #mic-init-access-tool .mic-access-tool-general-button, #mic-init-access-tool #mic-access-tool-general-button,
+        ._access-icon { display: flex !important; visibility: visible !important; opacity: 1 !important; pointer-events: auto !important; }
+        #mic-access-tool-box.opened-mic-access-tool, .mic-access-tool-box.opened-mic-access-tool,
+        #mic-init-access-tool #mic-access-tool-box.opened-mic-access-tool {
+          visibility: visible !important; opacity: 1 !important; pointer-events: auto !important;
+        }
+      }
+      @media (min-width: 769px) {
+        #mic-access-tool-general-button, .mic-access-tool-general-button,
+        #mic-init-access-tool .mic-access-tool-general-button, #mic-init-access-tool #mic-access-tool-general-button,
+        ._access-icon { display: flex !important; visibility: visible !important; opacity: 1 !important; pointer-events: auto !important; }
+        #mic-access-tool-box.opened-mic-access-tool, .mic-access-tool-box.opened-mic-access-tool,
+        #mic-init-access-tool #mic-access-tool-box.opened-mic-access-tool {
+          visibility: visible !important; opacity: 1 !important; pointer-events: auto !important;
+        }
+      }
+    </style>
+</head>
+<body>
+<a class="skip-link" href="#main">דלג לתוכן הראשי</a>
+  <nav class="navbar" dir="rtl">
+  <button class="mobile-toggle" id="mobileToggle" aria-label="Menu">
+    <svg class="hamburger-icon" width="24" height="24" viewBox="0 0 24 24" fill="none">
+      <path d="M3 12h18M3 6h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+    </svg>
+    <svg class="close-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" style="display: none;">
+      <path d="M18 6L6 18M6 6l12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+    </svg>
+  </button>
+
+  <button class="phone-header-btn" data-phone="[business_phone]" aria-label="Call">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+    </svg>
+  </button>
+
+  <div class="nav-container">
+    <div class="nav-right-group"><div class="nav-brand">
+      <a href="/" class="logo-link"><img class="logo" src="/assets/site-----image-1.webp" alt="יוניפרטס חלקים"></a>
+    </div><ul class="nav-menu" id="navMenu"><li><a href="/">בית</a></li><li><a href="/catalog">קטלוג</a></li><li><a href="/search-by-vehicle">חיפוש לפי רכב</a></li><li><a href="/about-policies">אודות ומדיניות</a></li><li><a href="/blog">בלוג</a></li></ul></div>
+
+    
+
+    <div class="nav-cta-container">
+      <a href="/contact" class="nav-cta-btn">צור קשר</a>
+    </div>
+  </div>
+</nav>
+<script>
+
+// Navbar Mobile Menu Toggle and Contrast Fix
+(function() {
+  // Use 'load' event instead of 'DOMContentLoaded' to ensure we run AFTER all other scripts
+  window.addEventListener('load', function() {
+    
+    // FIX MOBILE BUTTON CONTRAST
+    // Detect navbar background color and apply contrasting color to mobile buttons
+    const navbar = document.querySelector('.navbar, nav, header');
+    if (!navbar) {
+      console.log('[Navbar] Navbar element not found');
+      return;
+    }
+    
+    // DECLARE VARIABLES EARLY to avoid Temporal Dead Zone errors
+    // These are used in multiple places below
+    let mobileToggle = document.getElementById('mobileToggle') ||
+                       document.querySelector('.mobile-toggle') ||
+                       document.querySelector('.hamburger') ||
+                       document.querySelector('.hamburger-menu') ||
+                       document.querySelector('.menu-toggle') ||
+                       document.querySelector('.burger-menu') ||
+                       document.querySelector('[aria-label="Menu"]') ||
+                       document.querySelector('[aria-label="תפריט"]');
+    
+    const phoneBtn = document.querySelector('.phone-header-btn');
+    
+    const computedStyle = window.getComputedStyle(navbar);
+    let bgColor = computedStyle.backgroundColor;
+    
+    console.log('[Navbar] Initial navbar background:', bgColor);
+    
+    // Check if background is transparent or rgba with 0 alpha
+    const isTransparent = bgColor === 'transparent' || 
+                         bgColor === 'rgba(0, 0, 0, 0)' ||
+                         (bgColor.startsWith('rgba') && bgColor.includes(', 0)'));
+    
+    if (isTransparent) {
+      // Check for background-image or gradient
+      const bgImage = computedStyle.backgroundImage;
+      if (bgImage && bgImage !== 'none') {
+        console.log('[Navbar] Navbar has background image/gradient, using dark text');
+        bgColor = 'rgb(240, 240, 240)'; // Assume light background
+      } else {
+        // Transparent navbar - check body background
+        const bodyBg = window.getComputedStyle(document.body).backgroundColor;
+        console.log('[Navbar] Navbar transparent, using body background:', bodyBg);
+        bgColor = bodyBg;
+      }
+    }
+    
+    // Calculate luminance to determine if background is light or dark
+    const rgb = bgColor.match(/\d+/g);
+    if (rgb && rgb.length >= 3) {
+      const r = parseInt(rgb[0]);
+      const g = parseInt(rgb[1]);
+      const b = parseInt(rgb[2]);
+      const luminance = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+      
+      // Mobile button colors are set by Claude's AI-generated CSS (same as .nav-menu a)
+      // No dynamic color overrides needed - colors come from the generated navbar CSS
+      console.log('[Navbar] Mobile button colors preserved from Claude CSS (luminance:', luminance.toFixed(2) + ')');
+      
+      // FIX ICON SIZES - Ensure SVGs are properly sized and visible
+      // INJECT CRITICAL CSS TO OVERRIDE ANY CONFLICTING RULES
+      const criticalCSS = document.createElement('style');
+      criticalCSS.id = 'zappy-mobile-nav-fix';
+      const htmlLang = document.documentElement.lang || 'en';
+      const htmlDir = document.documentElement.dir || 'ltr';
+      // Check both dir attribute AND lang for RTL detection
+      // dir="rtl" is the most reliable indicator
+      const isRTL = htmlDir === 'rtl' || htmlLang === 'he' || htmlLang === 'ar';
+      
+      criticalCSS.textContent = `
+        /* Hide mobile buttons on desktop, show only on mobile */
+        @media (min-width: 769px) {
+          .mobile-toggle,
+          .phone-header-btn {
+            display: none !important;
+          }
+        }
+        
+        /* Show and position mobile buttons correctly on mobile */
+        @media (max-width: 768px) {
+          .navbar,
+          nav.navbar {
+            min-height: 70px !important;
+          }
+
+          .mobile-toggle,
+          .phone-header-btn {
+            position: absolute !important;
+            top: 0 !important;
+            bottom: 0 !important;
+            margin-top: auto !important;
+            margin-bottom: auto !important;
+            transform: none !important;
+            z-index: 1001 !important;
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            width: 36px !important;
+            height: 36px !important;
+            border-radius: 50% !important;
+            border: none !important;
+            cursor: pointer !important;
+            padding: 6px !important;
+            background: none !important;
+            color: var(--nav-text, var(--text-light)) !important;
+            touch-action: manipulation !important;
+            -webkit-tap-highlight-color: transparent !important;
+          }
+
+          html[data-zappy-site-type="ecommerce"] .phone-header-btn,
+          body[data-zappy-site-type="ecommerce"] .phone-header-btn,
+          html[data-zappy-site-type="ecommerce"] header .phone-header-btn,
+          html[data-zappy-site-type="ecommerce"] nav .phone-header-btn {
+            display: none !important;
+            visibility: hidden !important;
+            width: 0 !important;
+            height: 0 !important;
+            min-width: 0 !important;
+            overflow: hidden !important;
+          }
+          
+          /* LTR positioning (default): hamburger LEFT, phone RIGHT */
+          html:not([dir="rtl"]):not([lang="he"]):not([lang="ar"]) .mobile-toggle,
+          html[dir="ltr"] .mobile-toggle {
+            left: 12px !important;
+            right: auto !important;
+          }
+          html:not([dir="rtl"]):not([lang="he"]):not([lang="ar"]) .phone-header-btn,
+          html[dir="ltr"] .phone-header-btn {
+            right: 12px !important;
+            left: auto !important;
+          }
+          
+          /* RTL positioning: hamburger RIGHT, phone LEFT */
+          html[dir="rtl"] .mobile-toggle,
+          html[lang="he"] .mobile-toggle,
+          html[lang="ar"] .mobile-toggle {
+            right: 12px !important;
+            left: auto !important;
+          }
+          html[dir="rtl"] .phone-header-btn,
+          html[lang="he"] .phone-header-btn,
+          html[lang="ar"] .phone-header-btn {
+            left: 12px !important;
+            right: auto !important;
+          }
+          
+          /* CRITICAL: Ensure nav-container has min-height on mobile */
+          /* All children are positioned absolutely/fixed on mobile, so height:auto collapses to 0 */
+          .nav-container {
+            min-height: 70px !important;
+            position: relative !important;
+          }
+          
+          /* Ensure SVG icons are properly sized and inherit color */
+          .mobile-toggle svg,
+          .phone-header-btn svg {
+            width: 24px !important;
+            height: 24px !important;
+            /* Don't force display - let JavaScript control hamburger/close toggle */
+          }
+          
+          /* Reset nav-cta-container on mobile - remove desktop box-shadow/padding */
+          /* that creates a visible ghost box when CTA button is hidden */
+          .nav-cta-container {
+            box-shadow: none !important;
+            padding: 0 !important;
+          }
+          
+          /* Hide nav-cta-container entirely on mobile when there's no lang-switcher */
+          /* (only the CTA button is inside, and it's hidden on mobile) */
+          .nav-cta-container:not(:has(.lang-switcher)) {
+            display: none !important;
+          }
+          
+          /* CRITICAL: Prevent hero image fade gradient from bleeding over headline text */
+          /* The .image-fade-gradient has bottom: -30px (extends below parent) */
+          /* On mobile stacked layout, this overlaps the h1 text below the image */
+          .hero-image-column {
+            overflow: hidden !important;
+          }
+          .image-fade-gradient {
+            bottom: 0 !important;
+          }
+          
+          /* Hide desktop language switcher on mobile - hamburger menu handles it */
+          /* High specificity to override stored CSS */
+          .lang-switcher,
+          .nav-cta-container .lang-switcher,
+          .nav-container .lang-switcher,
+          .navbar .lang-switcher,
+          .navbar .nav-cta-container .lang-switcher {
+            display: none !important;
+          }
+        }
+      `;
+      
+      // Remove existing fix if present and inject new one
+      const existing = document.getElementById('zappy-mobile-nav-fix');
+      if (existing) existing.remove();
+      document.head.appendChild(criticalCSS);
+      
+      console.log('[Navbar] Critical CSS injected for mobile nav positioning');
+      
+      // ONLY apply inline positioning styles on mobile viewport
+      // On desktop, the CSS handles hiding these buttons with display: none
+      // Inline styles were breaking desktop layout by overriding CSS
+      const isMobileViewport = window.innerWidth <= 768;
+      
+      if (mobileToggle) {
+        // Icon sizing applies to all viewports for consistency
+        const hamburgerIcon = mobileToggle.querySelector('.hamburger-icon');
+        const closeIcon = mobileToggle.querySelector('.close-icon');
+        
+        if (hamburgerIcon) {
+          hamburgerIcon.style.setProperty('width', '24px', 'important');
+          hamburgerIcon.style.setProperty('height', '24px', 'important');
+          hamburgerIcon.style.setProperty('display', 'block', 'important'); // Show hamburger by default
+        }
+        if (closeIcon) {
+          closeIcon.style.setProperty('width', '24px', 'important');
+          closeIcon.style.setProperty('height', '24px', 'important');
+          closeIcon.style.setProperty('display', 'none', 'important'); // Hide close icon by default
+        }
+        
+        // ONLY set positioning inline styles on mobile
+        if (isMobileViewport) {
+          mobileToggle.style.setProperty('position', 'absolute', 'important');
+          mobileToggle.style.setProperty('top', '0', 'important');
+          mobileToggle.style.setProperty('bottom', '0', 'important');
+          mobileToggle.style.setProperty('margin-top', 'auto', 'important');
+          mobileToggle.style.setProperty('margin-bottom', 'auto', 'important');
+          mobileToggle.style.setProperty('transform', 'none', 'important');
+          mobileToggle.style.setProperty('z-index', '1001', 'important');
+          
+          // Clear any inline left/right so CSS can take over based on html[dir]
+          mobileToggle.style.removeProperty('left');
+          mobileToggle.style.removeProperty('right');
+          
+          console.log('[Navbar] Mobile toggle positioning applied (mobile viewport)');
+        } else {
+          // On desktop, clear any positioning styles to let CSS handle it
+          mobileToggle.style.removeProperty('position');
+          mobileToggle.style.removeProperty('top');
+          mobileToggle.style.removeProperty('transform');
+          mobileToggle.style.removeProperty('z-index');
+          mobileToggle.style.removeProperty('left');
+          mobileToggle.style.removeProperty('right');
+          console.log('[Navbar] Desktop viewport - cleared mobile toggle inline positioning');
+        }
+      }
+      
+      if (phoneBtn) {
+        // Icon sizing applies to all viewports
+        const phoneIcon = phoneBtn.querySelector('svg');
+        if (phoneIcon) {
+          phoneIcon.style.width = '24px';
+          phoneIcon.style.height = '24px';
+          phoneIcon.setAttribute('width', '24');
+          phoneIcon.setAttribute('height', '24');
+        }
+        
+        // ONLY set positioning inline styles on mobile
+        if (isMobileViewport) {
+          phoneBtn.style.setProperty('position', 'absolute', 'important');
+          phoneBtn.style.setProperty('top', '0', 'important');
+          phoneBtn.style.setProperty('bottom', '0', 'important');
+          phoneBtn.style.setProperty('margin-top', 'auto', 'important');
+          phoneBtn.style.setProperty('margin-bottom', 'auto', 'important');
+          phoneBtn.style.setProperty('transform', 'none', 'important');
+          phoneBtn.style.setProperty('z-index', '1001', 'important');
+          
+          // Clear any inline left/right so CSS can take over based on html[dir]
+          phoneBtn.style.removeProperty('left');
+          phoneBtn.style.removeProperty('right');
+          
+          console.log('[Navbar] Phone button positioning applied (mobile viewport)');
+        } else {
+          // On desktop, clear any positioning styles to let CSS handle it
+          phoneBtn.style.removeProperty('position');
+          phoneBtn.style.removeProperty('top');
+          phoneBtn.style.removeProperty('transform');
+          phoneBtn.style.removeProperty('z-index');
+          phoneBtn.style.removeProperty('left');
+          phoneBtn.style.removeProperty('right');
+          console.log('[Navbar] Desktop viewport - cleared phone button inline positioning');
+        }
+      }
+    } else {
+      console.log('[Navbar] Could not parse background color:', bgColor);
+    }
+    
+    // MOBILE MENU TOGGLE
+    // Re-query in case DOM changed (mobileToggle already declared at top of function)
+    mobileToggle = document.getElementById('mobileToggle') ||
+                   document.querySelector('.mobile-toggle') ||
+                   document.querySelector('.hamburger') ||
+                   document.querySelector('.hamburger-menu') ||
+                   document.querySelector('.menu-toggle') ||
+                   document.querySelector('.burger-menu') ||
+                   document.querySelector('[aria-label="Menu"]') ||
+                   document.querySelector('[aria-label="תפריט"]');
+    
+    // EXPANDED SEARCH: Find nav menu by ID or class
+    const navMenu = document.getElementById('navMenu') ||
+                  document.querySelector('.nav-menu') ||
+                  document.querySelector('.nav-links') ||
+                  document.querySelector('nav ul:not(.submenu)');
+    
+    if (!mobileToggle || !navMenu) {
+      console.log('[Navbar] Mobile toggle or menu not found:', { toggle: !!mobileToggle, menu: !!navMenu });
+      return;
+    }
+    
+    // Ensure navMenu has ID for CSS targeting
+    if (!navMenu.id) {
+      navMenu.id = 'navMenu';
+    }
+    
+    console.log('[Navbar] Initializing mobile menu...');
+    
+    // Remove any existing event listeners by cloning the button
+    const newToggle = mobileToggle.cloneNode(true);
+    mobileToggle.parentNode.replaceChild(newToggle, mobileToggle);
+    
+    // Toggle menu handler (shared by click and touchend)
+    function handleToggle(e) {
+      e.preventDefault();
+      e.stopPropagation();
+      
+      const hamburgerIcon = newToggle.querySelector('.hamburger-icon');
+      const closeIcon = newToggle.querySelector('.close-icon');
+      const isActive = navMenu.classList.contains('active');
+      
+      if (isActive) {
+        // Close menu
+        navMenu.classList.remove('active');
+        if (hamburgerIcon) hamburgerIcon.style.setProperty('display', 'block', 'important');
+        if (closeIcon) closeIcon.style.setProperty('display', 'none', 'important');
+        document.body.style.overflow = '';
+        console.log('[Navbar] Menu closed');
+      } else {
+        // Open menu
+        navMenu.classList.add('active');
+        if (hamburgerIcon) hamburgerIcon.style.setProperty('display', 'none', 'important');
+        if (closeIcon) closeIcon.style.setProperty('display', 'block', 'important');
+        document.body.style.overflow = 'hidden';
+        console.log('[Navbar] Menu opened');
+      }
+    }
+    
+    // Use click for desktop/emulation and touchend as iOS Safari fallback.
+    // Prevent double-fire with a timestamp guard.
+    var lastToggleTime = 0;
+    function guardedToggle(e) {
+      var now = Date.now();
+      if (now - lastToggleTime < 300) return;
+      lastToggleTime = now;
+      handleToggle(e);
+    }
+    
+    newToggle.addEventListener('click', guardedToggle);
+    newToggle.addEventListener('touchend', guardedToggle);
+    
+    // Close menu when clicking nav links (but NOT dropdown toggles)
+    const navLinks = navMenu.querySelectorAll('a');
+    navLinks.forEach(function(link) {
+      link.addEventListener('click', function() {
+        // Don't close if it's a dropdown child (unless it's a real navigation link)
+        if (this.getAttribute('href') === '#') return;
+        
+        const hamburgerIcon = newToggle.querySelector('.hamburger-icon');
+        const closeIcon = newToggle.querySelector('.close-icon');
+        
+        navMenu.classList.remove('active');
+        if (hamburgerIcon) hamburgerIcon.style.setProperty('display', 'block', 'important');
+        if (closeIcon) closeIcon.style.setProperty('display', 'none', 'important');
+        document.body.style.overflow = '';
+        console.log('[Navbar] Menu closed (link clicked)');
+      });
+    });
+    
+    // DROPDOWN MENU TOGGLE (for mobile and touch devices)
+    var dropdownToggles = navMenu.querySelectorAll('.dropdown-toggle');
+    dropdownToggles.forEach(function(toggle) {
+      toggle.addEventListener('click', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        var parent = this.closest('.nav-dropdown');
+        if (!parent) return;
+        
+        // Close other open dropdowns at the same level
+        var siblings = parent.parentNode.querySelectorAll('.nav-dropdown.open');
+        siblings.forEach(function(sib) {
+          if (sib !== parent) sib.classList.remove('open');
+        });
+        
+        parent.classList.toggle('open');
+        console.log('[Navbar] Dropdown toggled:', parent.classList.contains('open') ? 'open' : 'closed');
+      });
+    });
+    
+    // Close dropdowns when clicking outside
+    document.addEventListener('click', function(e) {
+      if (!e.target.closest('.nav-dropdown')) {
+        var openDropdowns = document.querySelectorAll('.nav-dropdown.open');
+        openDropdowns.forEach(function(dd) { dd.classList.remove('open'); });
+      }
+    });
+    
+    console.log('[Navbar] Dropdown handlers initialized for ' + dropdownToggles.length + ' dropdowns');
+    
+    // Phone button functionality (phoneBtn already declared at top of function)
+    if (phoneBtn) {
+      phoneBtn.addEventListener('click', function() {
+        // Get phone number from placeholder in page or use default
+        const phoneLinks = document.querySelectorAll('a[href^="tel:"]');
+        const phoneNumber = phoneLinks.length > 0 
+          ? phoneLinks[0].getAttribute('href').replace('tel:', '')
+          : '[business_phone]';
+        
+        window.location.href = 'tel:' + phoneNumber;
+        console.log('[Navbar] Phone button clicked');
+      });
+    }
+    
+    console.log('[Navbar] Mobile menu initialized successfully');
+    
+    // WhatsApp button visibility is now controlled via CSS (siteSettings).
+    // No JS-based desktop hiding — the button is visible on both mobile and desktop by default.
+  });
+})();
+
+</script>
+  
+  <main id="main">
+    <section data-band-index="0" class="index-hero-section" data-layout-spec="בית-hero" dir="rtl" data-hero-type="fullscreen-scrim">
+  <!-- Background Image -->
+  <div class="index-hero-bg-wrapper">
+    <img loading="eager" fetchpriority="high" data-hero-bg="true" data-placeholder="index-hero-image-1" data-context="Professional automotive workshop interior with dramatic cinematic lighting. A sleek modern vehicle front end is prominently visible with hood open. Behind it, organized metal shelving units hold rows of automotive spare parts in labeled boxes. The floor is polished concrete. Subtle blueprint technical schematic lines are faintly visible as an overlay texture integrated into the scene. Dark, industrial, premium atmosphere with deep slate and steel tones. Photorealistic, high-resolution." width="1200" height="680" src="/assets/site-index-hero-image-1.webp" alt="סדנת רכב מקצועית עם מדפי חלקים ורכב בחזית" class="index-hero-bg-img">
+  </div>
+
+  <!-- Scrim Overlay -->
+  <div class="index-hero-scrim" aria-hidden="true"></div>
+
+  <!-- Gear Watermark Decoration -->
+  <div class="index-hero-gear-watermark" aria-hidden="true">
+    <svg data-no-icon-edit="true" aria-hidden="true" viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg" width="420" height="420">
+      <path d="M200 60 L215 40 L230 60 L250 52 L252 74 L274 72 L268 94 L288 100 L274 118 L290 130 L270 140 L278 162 L256 164 L252 186 L232 180 L220 200 L200 192 L180 200 L168 180 L148 186 L144 164 L122 162 L130 140 L110 130 L126 118 L112 100 L132 94 L126 72 L148 74 L150 52 L170 60 Z" stroke="#D9A441" stroke-width="2" fill="none" opacity="0.07"></path>
+      <circle cx="200" cy="120" r="44" stroke="#D9A441" stroke-width="2" fill="none" opacity="0.07"></circle>
+      <circle cx="200" cy="120" r="28" stroke="#D9A441" stroke-width="1.5" fill="none" opacity="0.05"></circle>
+      <path d="M200 130 L218 160 L230 152 L214 120 L230 88 L218 80 L200 110 L182 80 L170 88 L186 120 L170 152 L182 160 Z" stroke="#D9A441" stroke-width="1.5" fill="none" opacity="0.05"></path>
+    </svg>
+  </div>
+
+  <!-- Scanning Line Texture -->
+  <div class="index-hero-scanlines" aria-hidden="true"></div>
+
+  <!-- Content Overlay -->
+  <div class="index-hero-content-wrapper">
+    <div class="index-hero-content">
+      <!-- Eyebrow Label -->
+      <div class="index-hero-eyebrow">
+        <span class="index-hero-eyebrow-line" aria-hidden="true"></span>
+        <span class="index-hero-eyebrow-text">חלקי מקור ואחרי שוק · אחריות מלאה</span>
+      </div>
+
+      <!-- Main Headline -->
+      <h1 class="index-hero-h1">חלקי החילוף הנכונים<br>לרכב שלך — בלחיצה אחת</h1>
+
+      <!-- Supporting Subtitle -->
+      <h3 class="index-hero-subtitle">חלקי OEM ואחרי שוק בבדיקת התאמה מלאה לדגם, שנה ומנוע.<br>אחריות, מדיניות החזרה ברורה, ומשלוח מהיר לכל הארץ.</h3>
+
+      <!-- Trust Badges -->
+      <div class="index-hero-badges" role="list">
+        <div class="index-hero-badge" role="listitem">
+          <svg data-element-type="icon" data-icon-type="svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+          <span>אחריות יצרן</span>
+        </div>
+        <div class="index-hero-badge" role="listitem">
+          <svg data-element-type="icon" data-icon-type="svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          <span>התאמה מדויקת לרכב</span>
+        </div>
+        <div class="index-hero-badge" role="listitem">
+          <svg data-element-type="icon" data-icon-type="svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1" y="3" width="15" height="13"></rect><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon><circle cx="5.5" cy="18.5" r="2.5"></circle><circle cx="18.5" cy="18.5" r="2.5"></circle></svg>
+          <span>משלוח מהיר לכל הארץ</span>
+        </div>
+      </div>
+
+      <!-- CTA Buttons -->
+      <div class="index-hero-cta-group">
+        <a href="/catalog" class="index-hero-btn-primary">
+          <span>לקטלוג החלקים</span>
+          <svg data-element-type="icon" data-icon-type="svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg>
+        </a>
+        <a href="/contact" class="index-hero-btn-secondary">
+          <span>בקשת הצעת מחיר</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom Divider: Angled gradient fade to lighter section -->
+  <div class="index-hero-divider-wrapper">
+    <svg data-no-icon-edit="true" aria-hidden="true" viewBox="0 0 1200 90" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- Fine technical gridline edge -->
+      <line x1="0" y1="20" x2="1200" y2="20" stroke="rgba(217,164,65,0.12)" stroke-width="0.5"></line>
+      <line x1="0" y1="30" x2="1200" y2="30" stroke="rgba(255,255,255,0.04)" stroke-width="0.5"></line>
+      <!-- Angled fill toward next section -->
+      <path d="M0,90 L0,32 L1200,8 L1200,90 Z" fill="#F8FAFC"></path>
+    </svg>
+  </div>
+</section>
+
+<section data-band-index="1" class="index-categories-section" data-layout-spec="בית-categories" dir="rtl">
+  <!-- Blueprint grid decoration -->
+  <div class="index-categories-section__blueprint-grid" aria-hidden="true"></div>
+  <!-- Hex dot decoration -->
+  <div class="index-categories-section__hex-dots" aria-hidden="true">
+    <svg data-no-icon-edit="true" aria-hidden="true" width="280" height="280" viewBox="0 0 280 280" xmlns="http://www.w3.org/2000/svg">
+      <defs><pattern id="hexDotsCat" x="0" y="0" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="10" cy="10" r="1.2" fill="#1E2430" opacity="0.12"></circle></pattern></defs>
+      <rect width="280" height="280" fill="url(#hexDotsCat)"></rect>
+    </svg>
+  </div>
+
+  <div class="index-categories-section__container">
+    <!-- Intro block -->
+    <div class="index-categories-section__intro">
+      <div class="index-categories-section__intro-accent-line" aria-hidden="true"></div>
+      <h2 class="index-categories-section__heading">קטגוריות חלקים</h2>
+      <p class="index-categories-section__subheading">מצאו את החלק הנכון לרכבכם — מנוע, בלמים, מתלים ועוד. הקטלוג שלנו מכסה את כל משפחות החלקים המובילות, עם חלקים מקוריים (OEM) ואחריות.</p>
+    </div>
+
+    <!-- Row 1: Prominent cards — Engine, Brakes, Suspension -->
+    <div class="index-categories-section__row index-categories-section__row--prominent">
+
+      <!-- Engine -->
+      <article class="index-categories-section__card index-categories-section__card--prominent">
+        <div class="index-categories-section__card-img-wrap">
+          <img loading="lazy" decoding="async" data-placeholder="index-categories-image-1" data-context="Close-up of a clean automotive engine block, high-quality OEM engine parts laid out on a dark industrial surface, professional product photography for an Israeli automotive parts ecommerce site" width="600" height="400" src="/assets/site-index-categories-image-1.webp" alt="חלקי מנוע לרכב">
+          <div class="index-categories-section__card-img-overlay" aria-hidden="true"></div>
+        </div>
+        <div class="index-categories-section__card-body">
+          <div class="index-categories-section__card-icon-wrap">
+            <svg data-element-type="icon" data-icon-type="svg" width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <rect x="4" y="12" width="28" height="16" rx="2" stroke="currentColor" stroke-width="2"></rect>
+              <path d="M10 12V8h16v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+              <circle cx="13" cy="20" r="2" stroke="currentColor" stroke-width="2"></circle>
+              <circle cx="23" cy="20" r="2" stroke="currentColor" stroke-width="2"></circle>
+              <path d="M4 20H2M34 20h-2" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+            </svg>
+          </div>
+          <div class="index-categories-section__card-content">
+            <h3 class="index-categories-section__card-title">חלקי מנוע</h3>
+            <p class="index-categories-section__card-desc">פיסטונים, גלי מנוע, ראשי צילינדר, רצועות עיתוי ועוד — חלקים מקוריים ואחריות מלאה לכל הדגמים.</p>
+            <span class="index-categories-section__compat-cue"><i class="fas fa-check-circle" aria-hidden="true"></i> תואם: טויוטה, יונדאי, קיה, פולקסווגן ועוד</span>
+          </div>
+        </div>
+        <a href="/catalog/engine" class="index-categories-section__card-cta">לחלקי מנוע <i class="fas fa-arrow-left" aria-hidden="true"></i></a>
+      </article>
+
+      <!-- Brakes -->
+      <article class="index-categories-section__card index-categories-section__card--prominent">
+        <div class="index-categories-section__card-img-wrap">
+          <img loading="lazy" decoding="async" data-placeholder="index-categories-image-2" data-context="Automotive brake discs and brake pads arranged professionally on a dark workshop surface, showing OEM quality brake components for an Israeli automotive parts store" width="600" height="400" src="/assets/site-index-categories-image-2.webp" alt="חלקי בלמים לרכב">
+          <div class="index-categories-section__card-img-overlay" aria-hidden="true"></div>
+        </div>
+        <div class="index-categories-section__card-body">
+          <div class="index-categories-section__card-icon-wrap">
+            <svg data-element-type="icon" data-icon-type="svg" width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <circle cx="18" cy="18" r="13" stroke="currentColor" stroke-width="2"></circle>
+              <circle cx="18" cy="18" r="6" stroke="currentColor" stroke-width="2"></circle>
+              <path d="M18 5v4M18 27v4M5 18h4M27 18h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+            </svg>
+          </div>
+          <div class="index-categories-section__card-content">
+            <h3 class="index-categories-section__card-title">מערכת בלמים</h3>
+            <p class="index-categories-section__card-desc">דיסקיות, רפידות, קליפרים ונוזל בלמים — בטיחות מקסימלית עם חלקים איכותיים לכל סוגי הרכבים.</p>
+            <span class="index-categories-section__compat-cue"><i class="fas fa-check-circle" aria-hidden="true"></i> תואם: מאזדה, סובארו, ניסן, טסלה מודל Y ועוד</span>
+          </div>
+        </div>
+        <a href="/catalog/brakes" class="index-categories-section__card-cta">לחלקי בלמים <i class="fas fa-arrow-left" aria-hidden="true"></i></a>
+      </article>
+
+      <!-- Suspension -->
+      <article class="index-categories-section__card index-categories-section__card--prominent">
+        <div class="index-categories-section__card-img-wrap">
+          <img loading="lazy" decoding="async" data-placeholder="index-categories-image-3" data-context="Car suspension components including shock absorbers, coil springs and control arms laid out on a clean industrial background for an automotive parts ecommerce catalog in Israel" width="600" height="400" src="/assets/site-index-categories-image-3.webp" alt="חלקי מתלים לרכב">
+          <div class="index-categories-section__card-img-overlay" aria-hidden="true"></div>
+        </div>
+        <div class="index-categories-section__card-body">
+          <div class="index-categories-section__card-icon-wrap">
+            <svg data-element-type="icon" data-icon-type="svg" width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M18 4v8M18 24v8" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+              <rect x="12" y="12" width="12" height="12" rx="2" stroke="currentColor" stroke-width="2"></rect>
+              <path d="M10 14H6M30 14h-4M10 22H6M30 22h-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+            </svg>
+          </div>
+          <div class="index-categories-section__card-content">
+            <h3 class="index-categories-section__card-title">מתלים וסטיירינג</h3>
+            <p class="index-categories-section__card-desc">בולמי זעזועים, קפיצים, זרועות שליטה ומוטות הגה — חלקים מקוריים לנסיעה חלקה ובטוחה.</p>
+            <span class="index-categories-section__compat-cue"><i class="fas fa-check-circle" aria-hidden="true"></i> תואם: הונדה, מיצובישי, סקודה, פיג'ו ועוד</span>
+          </div>
+        </div>
+        <a href="/catalog/suspension" class="index-categories-section__card-cta">לחלקי מתלים <i class="fas fa-arrow-left" aria-hidden="true"></i></a>
+      </article>
+    </div>
+
+    <!-- Row 2: Balanced cards — Electrical, Body, Filters, Oils -->
+    <div class="index-categories-section__row index-categories-section__row--balanced">
+
+      <!-- Electrical -->
+      <article class="index-categories-section__card index-categories-section__card--balanced">
+        <div class="index-categories-section__card-img-wrap index-categories-section__card-img-wrap--sm">
+          <img loading="lazy" decoding="async" data-placeholder="index-categories-image-4" data-context="Automotive electrical components including alternators, starters and fuses displayed on a dark technical surface for an Israeli automotive parts ecommerce website" width="400" height="260" src="/assets/site-index-categories-image-4.webp" alt="חלקי חשמל לרכב">
+          <div class="index-categories-section__card-img-overlay" aria-hidden="true"></div>
+        </div>
+        <div class="index-categories-section__card-body">
+          <div class="index-categories-section__card-icon-wrap">
+            <svg data-element-type="icon" data-icon-type="svg" width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M17 3L7 17h9l-3 10 13-14h-9l3-10z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"></path>
+            </svg>
+          </div>
+          <div class="index-categories-section__card-content">
+            <h3 class="index-categories-section__card-title">מערכת חשמל</h3>
+            <p class="index-categories-section__card-desc">אלטרנטורים, מצברים, מתנעים, חיישנים ואביזרי חשמל — פתרונות לכל תקלה חשמלית.</p>
+            <span class="index-categories-section__compat-cue"><i class="fas fa-check-circle" aria-hidden="true"></i> תואם: BMW, מרצדס, אאודי ועוד</span>
+          </div>
+        </div>
+        <a href="/catalog/electrical" class="index-categories-section__card-cta">לחלקי חשמל <i class="fas fa-arrow-left" aria-hidden="true"></i></a>
+      </article>
+
+      <!-- Body -->
+      <article class="index-categories-section__card index-categories-section__card--balanced">
+        <div class="index-categories-section__card-img-wrap index-categories-section__card-img-wrap--sm">
+          <img loading="lazy" decoding="async" data-placeholder="index-categories-image-5" data-context="Car body parts including bumpers, fenders, doors and hood panels displayed in a professional automotive parts showroom setting for an Israeli ecommerce catalog" width="400" height="260" src="/assets/site-index-categories-image-5.webp" alt="חלקי פח ומרכב לרכב">
+          <div class="index-categories-section__card-img-overlay" aria-hidden="true"></div>
+        </div>
+        <div class="index-categories-section__card-body">
+          <div class="index-categories-section__card-icon-wrap">
+            <svg data-element-type="icon" data-icon-type="svg" width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M3 20l4-8h16l4 8H3z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"></path>
+              <path d="M7 20v4h16v-4" stroke="currentColor" stroke-width="2"></path>
+              <circle cx="9" cy="24" r="2" stroke="currentColor" stroke-width="2"></circle>
+              <circle cx="21" cy="24" r="2" stroke="currentColor" stroke-width="2"></circle>
+              <path d="M9 12l2-4h8l2 4" stroke="currentColor" stroke-width="2"></path>
+            </svg>
+          </div>
+          <div class="index-categories-section__card-content">
+            <h3 class="index-categories-section__card-title">פח ומרכב</h3>
+            <p class="index-categories-section__card-desc">פגושים, כנפות, דלתות, מכסה מנוע ורכיבי גוף — חלקים מקוריים לשחזור מושלם.</p>
+            <span class="index-categories-section__compat-cue"><i class="fas fa-check-circle" aria-hidden="true"></i> תואם: טסלה מודל S, פורד, שברולט ועוד</span>
+          </div>
+        </div>
+        <a href="/catalog/body" class="index-categories-section__card-cta">לחלקי פח <i class="fas fa-arrow-left" aria-hidden="true"></i></a>
+      </article>
+
+      <!-- Filters -->
+      <article class="index-categories-section__card index-categories-section__card--balanced">
+        <div class="index-categories-section__card-img-wrap index-categories-section__card-img-wrap--sm">
+          <img loading="lazy" decoding="async" data-placeholder="index-categories-image-6" data-context="Automotive filters including oil filters, air filters and cabin filters neatly arranged on a clean industrial surface for an Israeli automotive parts ecommerce store" width="400" height="260" src="/assets/site-index-categories-image-6.webp" alt="פילטרים לרכב">
+          <div class="index-categories-section__card-img-overlay" aria-hidden="true"></div>
+        </div>
+        <div class="index-categories-section__card-body">
+          <div class="index-categories-section__card-icon-wrap">
+            <svg data-element-type="icon" data-icon-type="svg" width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <rect x="5" y="4" width="20" height="6" rx="2" stroke="currentColor" stroke-width="2"></rect>
+              <path d="M8 10l2 16h10l2-16" stroke="currentColor" stroke-width="2" stroke-linejoin="round"></path>
+              <path d="M11 14h8M12 18h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+            </svg>
+          </div>
+          <div class="index-categories-section__card-content">
+            <h3 class="index-categories-section__card-title">פילטרים</h3>
+            <p class="index-categories-section__card-desc">פילטרי שמן, אוויר, דלק וקבינה — החלפה קלה לביצועים מיטביים ואריכות חיים של המנוע.</p>
+            <span class="index-categories-section__compat-cue"><i class="fas fa-check-circle" aria-hidden="true"></i> תואם: רנו, סיטרואן, פיאט ועוד</span>
+          </div>
+        </div>
+        <a href="/catalog/filters" class="index-categories-section__card-cta">לפילטרים <i class="fas fa-arrow-left" aria-hidden="true"></i></a>
+      </article>
+
+      <!-- Oils -->
+      <article class="index-categories-section__card index-categories-section__card--balanced">
+        <div class="index-categories-section__card-img-wrap index-categories-section__card-img-wrap--sm">
+          <img loading="lazy" decoding="async" data-placeholder="index-categories-image-7" data-context="Premium automotive engine oils and lubricants in branded bottles arranged on a dark workshop shelf for an Israeli automotive parts ecommerce website, showing various viscosity grades" width="400" height="260" src="/assets/site-index-categories-image-7.webp" alt="שמנים ונוזלים לרכב">
+          <div class="index-categories-section__card-img-overlay" aria-hidden="true"></div>
+        </div>
+        <div class="index-categories-section__card-body">
+          <div class="index-categories-section__card-icon-wrap">
+            <svg data-element-type="icon" data-icon-type="svg" width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M12 4h6l2 5H10L12 4z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"></path>
+              <rect x="8" y="9" width="14" height="16" rx="2" stroke="currentColor" stroke-width="2"></rect>
+              <path d="M12 14h6M12 18h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+              <path d="M22 13h3v4h-3" stroke="currentColor" stroke-width="2" stroke-linejoin="round"></path>
+            </svg>
+          </div>
+          <div class="index-categories-section__card-content">
+            <h3 class="index-categories-section__card-title">שמנים ונוזלים</h3>
+            <p class="index-categories-section__card-desc">שמן מנוע, נוזל קירור, שמן גיר ונוזלי בלמים — המותגים המובילים במחירים תחרותיים.</p>
+            <span class="index-categories-section__compat-cue"><i class="fas fa-check-circle" aria-hidden="true"></i> תואם: כלל הרכבים — ביצועים מקצועיים</span>
+          </div>
+        </div>
+        <a href="/catalog/oils" class="index-categories-section__card-cta">לשמנים ונוזלים <i class="fas fa-arrow-left" aria-hidden="true"></i></a>
+      </article>
+    </div>
+
+    <!-- Bottom CTA strip -->
+    <div class="index-categories-section__cta-strip">
+      <div class="index-categories-section__cta-text">
+        <span class="index-categories-section__cta-label"><i class="fas fa-shield-alt" aria-hidden="true"></i> כל החלקים עם אחריות מלאה</span>
+        <span class="index-categories-section__cta-label"><i class="fas fa-undo" aria-hidden="true"></i> מדיניות החזרה נוחה</span>
+        <span class="index-categories-section__cta-label"><i class="fas fa-truck" aria-hidden="true"></i> משלוח מהיר לכל הארץ</span>
+      </div>
+      <a href="/catalog" class="index-categories-section__cta-btn">לכל הקטלוג <i class="fas fa-arrow-left" aria-hidden="true"></i></a>
+    </div>
+  </div>
+
+  <!-- Bottom divider: soft curved cut to dark trust section -->
+  <div class="index-categories-section__divider-wrapper">
+    <svg data-no-icon-edit="true" aria-hidden="true" viewBox="0 0 1440 90" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M0,90 L0,42 Q180,10 360,38 T720,28 Q900,14 1080,36 T1440,30 L1440,90 Z" fill="#1E2430"></path>
+    </svg>
+  </div>
+</section>
+
+<section data-band-index="2" class="index-trust-signals-section" data-layout-spec="בית-trust-signals" dir="rtl">
+
+  <!-- Decorative background texture -->
+  <div class="its-bg-texture" aria-hidden="true"></div>
+
+  <!-- Decorative gear watermark -->
+  <div class="its-gear-watermark" aria-hidden="true">
+    <svg data-no-icon-edit="true" aria-hidden="true" viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M200 60 L215 40 L230 60 L255 55 L255 80 L275 90 L290 75 L305 90 L295 110 L310 130 L330 125 L335 145 L315 155 L315 180 L335 190 L330 210 L310 205 L295 225 L305 245 L290 260 L275 245 L255 255 L255 280 L230 275 L215 295 L200 275 L185 295 L170 275 L145 280 L145 255 L125 245 L110 260 L95 245 L105 225 L90 205 L70 210 L65 190 L85 180 L85 155 L65 145 L70 125 L90 130 L105 110 L95 90 L110 75 L125 90 L145 80 L145 55 L170 60 L185 40 Z" stroke="#D9A441" stroke-width="1.5" fill="none" opacity="0.07"></path>
+      <circle cx="200" cy="170" r="55" stroke="#D9A441" stroke-width="1.5" fill="none" opacity="0.07"></circle>
+      <circle cx="200" cy="170" r="30" stroke="#D9A441" stroke-width="1" fill="none" opacity="0.05"></circle>
+    </svg>
+  </div>
+
+  <!-- Diagonal stripe accent -->
+  <div class="its-stripe-accent" aria-hidden="true">
+    <svg data-no-icon-edit="true" aria-hidden="true" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <pattern id="diag-trust" patternUnits="userSpaceOnUse" width="12" height="12" patternTransform="rotate(45)">
+          <line x1="0" y1="0" x2="0" y2="12" stroke="#D9A441" stroke-width="0.8" opacity="0.12"></line>
+        </pattern>
+      </defs>
+      <rect width="200" height="200" fill="url(#diag-trust)"></rect>
+    </svg>
+  </div>
+
+  <div class="its-container">
+
+    <!-- START (Right) Column: Text content -->
+    <div class="its-content-col">
+
+      <div class="its-eyebrow">
+        <span class="its-eyebrow-line" aria-hidden="true"></span>
+        <span class="its-eyebrow-text">אמינות ושקיפות מלאה</span>
+      </div>
+
+      <h2 class="its-heading">קונים בביטחון,<br>מקבלים את הנכון</h2>
+
+      <p class="its-subtext">ביוניפרטס חלקים אנחנו מאמינים שהלקוח חייב לדעת בדיוק מה הוא מקבל — חלק מקורי OEM, חלק חלופי איכותי, ומה תנאי האחריות. ללא הפתעות, ללא עמימות.</p>
+
+      <!-- Trust statements -->
+      <ul class="its-trust-list">
+
+        <li class="its-trust-item">
+          <div class="its-trust-icon-wrap">
+            <svg data-element-type="icon" data-icon-type="svg" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M12 2L3 7v5c0 5.25 3.75 10.15 9 11.35C17.25 22.15 21 17.25 21 12V7L12 2z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"></path>
+              <path d="M9 12l2 2 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+          </div>
+          <div class="its-trust-content">
+            <h3 class="its-trust-title">אחריות מלאה על כל חלק</h3>
+            <p class="its-trust-desc">כל המוצרים באתר מגיעים עם אחריות יצרן מוכחת. חלקי OEM — אחריות מקורית. חלקי חלופי — אחריות ספק מאושרת.</p>
+          </div>
+        </li>
+
+        <li class="its-trust-item">
+          <div class="its-trust-icon-wrap">
+            <svg data-element-type="icon" data-icon-type="svg" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <rect x="3" y="3" width="18" height="18" rx="2" stroke="currentColor" stroke-width="2"></rect>
+              <path d="M8 12h8M12 8v8" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+              <circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.5"></circle>
+            </svg>
+          </div>
+          <div class="its-trust-content">
+            <h3 class="its-trust-title">תיוג ברור: מקורי מול חלופי</h3>
+            <p class="its-trust-desc">כל מוצר מתויג בבירור — OEM מקורי או חלופי איכותי. מספר קטלוג, יצרן, ורכבים תואמים מוצגים בשקיפות מלאה.</p>
+          </div>
+        </li>
+
+        <li class="its-trust-item">
+          <div class="its-trust-icon-wrap">
+            <svg data-element-type="icon" data-icon-type="svg" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M3 3h2l.4 2M7 13h10l4-8H5.4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+              <circle cx="9" cy="21" r="1.5" stroke="currentColor" stroke-width="1.5"></circle>
+              <circle cx="20" cy="21" r="1.5" stroke="currentColor" stroke-width="1.5"></circle>
+              <path d="M7 13l-1.5 5h13" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+            </svg>
+          </div>
+          <div class="its-trust-content">
+            <h3 class="its-trust-title">החזרות ומשלוח פשוט ומהיר</h3>
+            <p class="its-trust-desc">מדיניות החזרה של 30 יום ללא שאלות. משלוח מהיר לכל הארץ תוך 2–3 ימי עסקים. הזמנות מעל ₪299 — משלוח חינם.</p>
+          </div>
+        </li>
+
+      </ul>
+
+    </div>
+
+    <!-- END (Left) Column: Stacked badge cluster -->
+    <div class="its-badge-col">
+
+      <!-- Back card (peeks from bottom-left corner) -->
+      <div class="its-card-back">
+        <img loading="lazy" decoding="async" data-placeholder="index-trust-signals-image-2" data-context="Close-up of an automotive OEM certification badge or quality-control stamp on a metal surface, showing a manufacturer seal with part numbers and quality markings, industrial metallic texture, dark dramatic lighting, Israeli automotive parts context" width="480" height="320" src="/assets/site-index-trust-signals-image-2.webp" alt="תעודת אחריות ואיכות לחלקי רכב מקוריים" class="its-card-back-img">
+        <div class="its-card-back-overlay">
+          <div class="its-badge-label its-badge-label--alt">חלופי מאושר</div>
+          <div class="its-badge-spec">ISO 9001 · מבדקי איכות</div>
+        </div>
+      </div>
+
+      <!-- Front card -->
+      <div class="its-card-front">
+        <img loading="lazy" decoding="async" data-placeholder="index-trust-signals-image-1" data-context="Premium automotive spare parts arranged on a dark industrial surface — OEM branded packaging boxes, warranty certificates, and original manufacturer labels for car parts like filters, brake pads, and engine components, professional product photography with dramatic amber accent lighting" width="480" height="320" src="/assets/site-index-trust-signals-image-1.webp" alt="חלקי רכב מקוריים עם אחריות יצרן" class="its-card-front-img">
+        <div class="its-card-front-overlay">
+          <div class="its-cert-header">
+            <div class="its-badge-label">OEM מקורי</div>
+            <div class="its-cert-verified">
+              <svg data-element-type="icon" data-icon-type="svg" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M10 1L12.5 4H16.5L15 7.5L18 10L15 12.5L16.5 16H12.5L10 19L7.5 16H3.5L5 12.5L2 10L5 7.5L3.5 4H7.5L10 1Z" stroke="currentColor" stroke-width="1.5"></path>
+                <path d="M7 10l2 2 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+              </svg>
+              <span>מאומת</span>
+            </div>
+          </div>
+          <div class="its-cert-stats">
+            <div class="its-cert-stat">
+              <span class="its-stat-num">30</span>
+              <span class="its-stat-label">יום החזרה</span>
+            </div>
+            <div class="its-cert-divider" aria-hidden="true"></div>
+            <div class="its-cert-stat">
+              <span class="its-stat-num">12</span>
+              <span class="its-stat-label">חודשי אחריות</span>
+            </div>
+            <div class="its-cert-divider" aria-hidden="true"></div>
+            <div class="its-cert-stat">
+              <span class="its-stat-num">24/7</span>
+              <span class="its-stat-label">תמיכה</span>
+            </div>
+          </div>
+          <div class="its-cert-footer">
+            <div class="its-cert-footer-line" aria-hidden="true"></div>
+            <span class="its-cert-footer-text">יוניפרטס חלקים · מוצר מאומת ומוגן</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Floating trust badge -->
+      <div class="its-float-badge">
+        <svg data-element-type="icon" data-icon-type="svg" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M12 2L3 7v5c0 5.25 3.75 10.15 9 11.35C17.25 22.15 21 17.25 21 12V7L12 2z" fill="currentColor" opacity="0.15" stroke="currentColor" stroke-width="1.5"></path>
+          <path d="M9 12l2 2 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+        </svg>
+        <span>100% מקורי</span>
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- Bottom diagonal brushed-silver divider transitioning to light section -->
+  <div class="its-divider-wrapper">
+    <svg data-no-icon-edit="true" aria-hidden="true" viewBox="0 0 1440 90" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="silver-band" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#D7DEE7" stop-opacity="0.18"></stop>
+          <stop offset="30%" stop-color="#B8C4D0" stop-opacity="0.22"></stop>
+          <stop offset="60%" stop-color="#D7DEE7" stop-opacity="0.14"></stop>
+          <stop offset="100%" stop-color="#C0CAD6" stop-opacity="0.18"></stop>
+        </linearGradient>
+      </defs>
+      <!-- Silver brushed band -->
+      <polygon points="0,45 1440,20 1440,55 0,80" fill="url(#silver-band)"></polygon>
+      <!-- Light fill for next section -->
+      <polygon points="0,90 0,62 1440,38 1440,90" fill="#F8FAFC"></polygon>
+    </svg>
+  </div>
+
+</section>
+
+<section data-band-index="3" class="index-vehicle-fitment-section" data-layout-spec="בית-vehicle-fitment" dir="rtl">
+
+  <!-- Decorative hex grid pattern -->
+  <div class="ivf-hex-pattern" aria-hidden="true">
+    <svg data-no-icon-edit="true" aria-hidden="true" width="300" height="300" viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <pattern id="ivf-hex" x="0" y="0" width="30" height="26" patternUnits="userSpaceOnUse">
+          <polygon points="15,1 28,8 28,18 15,25 2,18 2,8" fill="none" stroke="#1E2430" stroke-width="0.8"></polygon>
+        </pattern>
+      </defs>
+      <rect width="300" height="300" fill="url(#ivf-hex)"></rect>
+    </svg>
+  </div>
+
+  <div class="ivf-container">
+    <div class="ivf-grid">
+
+      <!-- RIGHT COLUMN: Content -->
+      <div class="ivf-content-col">
+        <div class="ivf-eyebrow">
+          <span class="ivf-eyebrow-line"></span>
+          <span class="ivf-eyebrow-text">מנוע החיפוש החכם שלנו</span>
+        </div>
+
+        <h2 class="ivf-heading">מצאו את החלק הנכון<br><em>לרכב שלכם — בדיוק</em></h2>
+
+        <p class="ivf-lead">כל חלק במערכת שלנו מקושר ישירות לפרטי הרכב: יצרן, דגם, שנת ייצור ומנוע. כך תדעו בוודאות שהחלק שאתם מזמינים מתאים — ולא תבזבזו זמן על החזרות.</p>
+
+        <!-- Steps -->
+        <ol class="ivf-steps" role="list">
+          <li class="ivf-step">
+            <div class="ivf-step-num" aria-hidden="true">01</div>
+            <div class="ivf-step-body">
+              <h3 class="ivf-step-title">בחרו יצרן ודגם</h3>
+              <p class="ivf-step-desc">התחילו בבחירת יצרן הרכב ודגם מדויק — למשל Toyota Corolla, Hyundai i30 או Tesla Model Y. המערכת מסננת אוטומטית את הקטלוג לפי הרכב שלכם.</p>
+            </div>
+          </li>
+          <li class="ivf-step">
+            <div class="ivf-step-num" aria-hidden="true">02</div>
+            <div class="ivf-step-body">
+              <h3 class="ivf-step-title">ציינו שנה ומנוע</h3>
+              <p class="ivf-step-desc">שנת הייצור ומפרט המנוע קובעים אילו חלקים תואמים בדיוק. הבדלים של שנה בודדת יכולים להשפיע על ההתאמה — לכן אנו דורשים פירוט מלא.</p>
+            </div>
+          </li>
+          <li class="ivf-step">
+            <div class="ivf-step-num" aria-hidden="true">03</div>
+            <div class="ivf-step-body">
+              <h3 class="ivf-step-title">שמרו ב״המוסך שלי״</h3>
+              <p class="ivf-step-desc">לאחר זיהוי הרכב, שמרו אותו בפרופיל האישי שלכם. בכל כניסה עתידית, הקטלוג יוצג אוטומטית בהתאמה לרכב השמור — חיסכון אמיתי בזמן.</p>
+            </div>
+          </li>
+        </ol>
+
+        <div class="ivf-cta-row">
+          <a href="/search-by-vehicle" class="ivf-btn-primary">
+            <i class="fa fa-car" aria-hidden="true"></i>
+            חיפוש לפי רכב
+          </a>
+          <a href="/catalog" class="ivf-btn-ghost">לקטלוג המלא</a>
+        </div>
+
+        <!-- Trust badges -->
+        <div class="ivf-trust-row">
+          <div class="ivf-trust-badge">
+            <i class="fa fa-check-circle" aria-hidden="true"></i>
+            <span>התאמה מובטחת</span>
+          </div>
+          <div class="ivf-trust-badge">
+            <i class="fa fa-undo" aria-hidden="true"></i>
+            <span>החזרה חינם תוך 30 יום</span>
+          </div>
+          <div class="ivf-trust-badge">
+            <i class="fa fa-shield" aria-hidden="true"></i>
+            <span>אחריות יצרן</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- LEFT COLUMN: Blueprint diagram -->
+      <div class="ivf-visual-col">
+        <div class="ivf-blueprint-frame">
+          <!-- Blueprint header bar -->
+          <div class="ivf-blueprint-header">
+            <span class="ivf-bp-label">VEHICLE SCHEMATIC — UNIPARTS</span>
+            <span class="ivf-bp-ref">REF: UP-2024-FIT</span>
+          </div>
+
+          <!-- Vehicle image -->
+          <div class="ivf-image-wrap">
+            <img loading="lazy" decoding="async" data-placeholder="index-vehicle-fitment-image-1" data-context="A technical blueprint-style top-down and three-quarter view schematic illustration of a modern sedan car on a pale off-white background with fine grid lines, showing labeled callout markers pointing to engine, brakes, suspension, and filters. The style is clean, technical, workshop-manual aesthetic with subtle blue-grey line art and amber accent markers. No text overlaid on car. Suitable for an Israeli automotive parts ecommerce website." width="600" height="400" src="/assets/site-index-vehicle-fitment-image-1.webp" alt="תרשים טכני של רכב עם סימוני חלפים">
+            <!-- Callout markers -->
+            <div class="ivf-callout ivf-callout-1">
+              <div class="ivf-callout-dot"></div>
+              <div class="ivf-callout-label">מנוע</div>
+            </div>
+            <div class="ivf-callout ivf-callout-2">
+              <div class="ivf-callout-dot"></div>
+              <div class="ivf-callout-label">בלמים</div>
+            </div>
+            <div class="ivf-callout ivf-callout-3">
+              <div class="ivf-callout-dot"></div>
+              <div class="ivf-callout-label">מתלים</div>
+            </div>
+            <div class="ivf-callout ivf-callout-4">
+              <div class="ivf-callout-dot"></div>
+              <div class="ivf-callout-label">מסננים</div>
+            </div>
+          </div>
+
+          <!-- Data panel -->
+          <div class="ivf-data-panel">
+            <div class="ivf-data-row ivf-data-header">
+              <span>פרמטר</span>
+              <span>ערך</span>
+              <span>סטטוס</span>
+            </div>
+            <div class="ivf-data-row">
+              <span>יצרן</span>
+              <span>Toyota</span>
+              <span class="ivf-status ivf-status-ok"><i class="fa fa-circle" aria-hidden="true"></i> מאומת</span>
+            </div>
+            <div class="ivf-data-row">
+              <span>דגם</span>
+              <span>Corolla</span>
+              <span class="ivf-status ivf-status-ok"><i class="fa fa-circle" aria-hidden="true"></i> מאומת</span>
+            </div>
+            <div class="ivf-data-row">
+              <span>שנה</span>
+              <span>2021</span>
+              <span class="ivf-status ivf-status-ok"><i class="fa fa-circle" aria-hidden="true"></i> מאומת</span>
+            </div>
+            <div class="ivf-data-row">
+              <span>מנוע</span>
+              <span>1.8L Hybrid</span>
+              <span class="ivf-status ivf-status-ok"><i class="fa fa-circle" aria-hidden="true"></i> מאומת</span>
+            </div>
+            <div class="ivf-data-row ivf-data-result">
+              <span>חלקים תואמים</span>
+              <span class="ivf-match-count">1,247</span>
+              <span class="ivf-status ivf-status-ready">מוכן לחיפוש</span>
+            </div>
+          </div>
+
+          <!-- Blueprint footer -->
+          <div class="ivf-blueprint-footer">
+            <span>יוניפרטס חלקים © 2024</span>
+            <span>FITMENT VERIFIED</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Bottom amber accent line + gradient dissolve divider -->
+  <div class="ivf-bottom-accent" aria-hidden="true"></div>
+  <div class="ivf-divider-wrapper">
+    <svg data-no-icon-edit="true" aria-hidden="true" viewBox="0 0 1280 48" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="ivf-dissolve" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#F8FAFC" stop-opacity="0"></stop>
+          <stop offset="100%" stop-color="#1E2430" stop-opacity="1"></stop>
+        </linearGradient>
+      </defs>
+      <rect width="1280" height="48" fill="url(#ivf-dissolve)"></rect>
+    </svg>
+  </div>
+
+</section>
+
+<section data-band-index="4" class="index-cta-section" dir="rtl" data-layout-spec="בית-cta">
+  <!-- Decorative: faint hex grid pattern -->
+  <div class="index-cta-hex-pattern" aria-hidden="true">
+    <svg data-no-icon-edit="true" aria-hidden="true" width="300" height="300" viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <pattern id="hexGrid" x="0" y="0" width="30" height="26" patternUnits="userSpaceOnUse">
+          <polygon points="15,1 28,8 28,18 15,25 2,18 2,8" fill="none" stroke="#FFFFFF" stroke-width="0.5"></polygon>
+        </pattern>
+      </defs>
+      <rect width="300" height="300" fill="url(#hexGrid)"></rect>
+    </svg>
+  </div>
+
+  <!-- Decorative: metallic halo behind text -->
+  <div class="index-cta-halo" aria-hidden="true"></div>
+
+  <div class="index-cta-container">
+    <div class="index-cta-inner">
+      <!-- Amber accent line -->
+      <div class="index-cta-accent-line"></div>
+
+      <h2 class="index-cta-heading">לא מצאתם את החלק שחיפשתם?</h2>
+      <p class="index-cta-subtext">הקטלוג שלנו מתעדכן כל הזמן — אבל אם חלק ספציפי עדיין לא מופיע, הצוות שלנו כאן בשבילכם. שלחו פנייה לקבלת הצעת מחיר מהירה על כל חלק, לכל רכב — OEM או חלופי.</p>
+
+      <div class="index-cta-buttons">
+        <a href="/catalog" class="index-cta-btn-primary">
+          <i class="fa-solid fa-layer-group"></i>
+          לקטלוג החלקים
+        </a>
+        <a href="/contact" class="index-cta-btn-secondary">
+          <i class="fa-solid fa-file-invoice"></i>
+          בקשת הצעת מחיר
+        </a>
+      </div>
+
+      <!-- Trust badges row -->
+      <div class="index-cta-trust">
+        <div class="index-cta-trust-item">
+          <i class="fa-solid fa-shield-halved"></i>
+          <span>אחריות על כל חלק</span>
+        </div>
+        <div class="index-cta-trust-divider" aria-hidden="true"></div>
+        <div class="index-cta-trust-item">
+          <i class="fa-solid fa-rotate-left"></i>
+          <span>מדיניות החזרה ברורה</span>
+        </div>
+        <div class="index-cta-trust-divider" aria-hidden="true"></div>
+        <div class="index-cta-trust-item">
+          <i class="fa-brands fa-whatsapp"></i>
+          <span>מענה מהיר בוואטסאפ</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+  </main>
+  
+  <footer class="site-footer" dir="rtl" aria-label="כותרת תחתית של האתר">
+  <div class="footer-top">
+    <div class="footer-container">
+
+      <!-- Company Info -->
+      <div class="footer-col footer-brand">
+        <img src="/assets/automotive-parts-e-commerce-logo.webp" alt="יוניפרטס חלקים" class="logo">
+        <p class="footer-tagline">הספק המקצועי שלך לחלקי חילוף איכותיים — מהמחסן ישירות אליך, במהירות ובאמינות מלאה.</p>
+        <div class="footer-badges">
+          <span class="badge"><i class="fas fa-shipping-fast"></i> משלוח חינם מעל ₪299</span>
+          <span class="badge"><i class="fas fa-headset"></i> תמיכה 24/7</span>
+          <span class="badge"><i class="fas fa-shield-alt"></i> אחריות מלאה</span>
+        </div>
+      </div>
+
+      <!-- Quick Links -->
+      <div class="footer-col footer-links">
+        <h3 class="footer-heading"><span class="heading-accent"></span>ניווט מהיר</h3>
+        <ul class="footer-nav">
+          <li><a href="/"><i class="fas fa-chevron-left nav-arrow"></i>בית</a></li>
+          <li><a href="/catalog"><i class="fas fa-chevron-left nav-arrow"></i>קטלוג</a></li>
+          <li><a href="/search-by-vehicle"><i class="fas fa-chevron-left nav-arrow"></i>חיפוש לפי רכב</a></li>
+          <li><a href="/about-policies"><i class="fas fa-chevron-left nav-arrow"></i>אודות ומדיניות</a></li>
+          <li><a href="/contact"><i class="fas fa-chevron-left nav-arrow"></i>צור קשר</a></li>
+          <li><a href="/blog"><i class="fas fa-chevron-left nav-arrow"></i>בלוג</a></li>
+        </ul>
+      </div>
+
+      <!-- Contact Info -->
+      <div class="footer-col footer-contact-col">
+        <h3 class="footer-heading"><span class="heading-accent"></span>יצירת קשר</h3>
+        <ul class="footer-contact">
+          <li>
+            <span class="contact-icon"><i class="fas fa-envelope"></i></span>
+            <span class="contact-text"><a href="mailto:[business_email]">[business_email]</a></span>
+          </li>
+          <li>
+            <span class="contact-icon"><i class="fas fa-phone"></i></span>
+            <span class="contact-text"><a href="tel:[business_phone]">[business_phone]</a></span>
+          </li>
+          <li><a href="/"><span class="contact-icon"><i class="fas fa-map-marker-alt"></i></span>
+            <span class="contact-text">[business_address]</span></a></li>
+        </ul>
+        <div class="footer-hours">
+          <h4 class="hours-title"><i class="fas fa-clock"></i> שעות פעילות</h4>
+          <div class="hours-row"><span class="hours-day">ראשון – חמישי</span><span class="hours-time">08:00 – 18:00</span></div>
+          <div class="hours-row"><span class="hours-day">שישי</span><span class="hours-time">08:00 – 13:00</span></div>
+          <div class="hours-row"><span class="hours-day">שבת</span><span class="hours-time hours-closed">סגור</span></div>
+        </div>
+      </div>
+
+      <!-- Social Media -->
+      <div class="footer-col footer-social-col">
+        <h3 class="footer-heading"><span class="heading-accent"></span>עקבו אחרינו</h3>
+        <p class="social-desc">הישארו מעודכנים בחידושים, מבצעים ועדכוני מוצרים.</p>
+        <div class="social-links">
+          
+          
+          
+        </div>
+        <div class="footer-payment">
+          <p class="payment-label">אמצעי תשלום מאובטחים</p>
+          <div class="payment-icons">
+            <span class="pay-icon"><i class="fab fa-cc-visa"></i></span>
+            <span class="pay-icon"><i class="fab fa-cc-mastercard"></i></span>
+            <span class="pay-icon"><i class="fab fa-cc-paypal"></i></span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Divider -->
+  <div class="footer-divider"></div>
+
+  <!-- Bottom Bar -->
+  <div class="footer-bottom">
+    <div class="footer-container footer-bottom-inner">
+      <p class="footer-copyright">© 2026 יוניפרטס חלקים. כל הזכויות שמורות.</p>
+      <div class="footer-legal">
+        <a href="/privacy">מדיניות פרטיות</a>
+        <span class="legal-sep">|</span>
+        <a href="/terms">תנאי שימוש</a>
+        <span class="legal-sep">|</span>
+        <a href="/accessibility">נגישות</a>
+        <span class="legal-sep">|</span>
+        <a href="https://zappy5.com" target="_blank" class="zappy-attribution">נוצר באמצעות Zappy</a>
+      </div>
+    </div>
+  </div>
+</footer>
+  
+  <a href="https://wa.me/[whatsapp_handle]" class="whatsapp-float" aria-label="WhatsApp">
+    <i class="fab fa-whatsapp"></i>
+  </a>
+  
+  <div data-integration="accessibility:toolbar"></div>
+
+    <script src="/script.js"></script>
+
+    <script id="zappy-mobile-submenu-script">
+    (function() {
+      function initMobileSubmenuToggles() {
+        if (window.innerWidth > 768) {
+          document.querySelectorAll('.mobile-submenu-toggle').forEach(function(btn) { btn.remove(); });
+          document.querySelectorAll('.sub-menu.mobile-expanded').forEach(function(menu) { menu.classList.remove('mobile-expanded'); });
+          return;
+        }
+        var items = document.querySelectorAll('.nav-menu li:has(.sub-menu), nav li:has(.sub-menu), .navbar li:has(.sub-menu), #navMenu li:has(.sub-menu)');
+        items.forEach(function(li) {
+          if (li.querySelector('.mobile-submenu-toggle')) return;
+          var submenu = li.querySelector('.sub-menu');
+          var parentLink = li.querySelector(':scope > a');
+          if (!submenu || !parentLink) return;
+          var toggleBtn = document.createElement('button');
+          toggleBtn.className = 'mobile-submenu-toggle';
+          toggleBtn.setAttribute('aria-label', 'Toggle submenu');
+          toggleBtn.setAttribute('type', 'button');
+          parentLink.insertAdjacentElement('afterend', toggleBtn);
+          toggleBtn.addEventListener('click', function(e) {
+            e.preventDefault(); e.stopPropagation();
+            document.querySelectorAll('.sub-menu.mobile-expanded').forEach(function(menu) {
+              if (menu !== submenu) { menu.classList.remove('mobile-expanded'); var t = menu.parentElement.querySelector('.mobile-submenu-toggle'); if(t) t.classList.remove('expanded'); }
+            });
+            submenu.classList.toggle('mobile-expanded');
+            toggleBtn.classList.toggle('expanded');
+          });
+        });
+      }
+      if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', initMobileSubmenuToggles); }
+      else { initMobileSubmenuToggles(); }
+      var resizeTimer; window.addEventListener('resize', function() { clearTimeout(resizeTimer); resizeTimer = setTimeout(initMobileSubmenuToggles, 250); });
+      // Re-initialize when mobile menu becomes visible (MutationObserver)
+      var observer = new MutationObserver(function(mutations) {
+        mutations.forEach(function(mutation) {
+          if (mutation.type === 'attributes') {
+            var target = mutation.target;
+            if (target.classList && (target.classList.contains('active') || target.classList.contains('open'))) {
+              setTimeout(initMobileSubmenuToggles, 100);
+            }
+          }
+        });
+      });
+      setTimeout(function() {
+        document.querySelectorAll('.mobile-menu, .nav-menu, #navMenu, nav').forEach(function(menu) {
+          observer.observe(menu, { attributes: true, attributeFilter: ['class', 'style'] });
+        });
+      }, 500);
+    })();
+    </script>
+</body>
+</html>

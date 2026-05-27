@@ -1,0 +1,88 @@
+# יוניפרטס חלקים — Generative Engine Optimization Map
+
+> A professional Israeli automotive spare parts eCommerce platform targeting Hebrew-speaking customers, offering both OEM and aftermarket parts organized by vehicle and category. The brand emphasizes trust through warranty badges, original/aftermarket labeling, and clear return policies. The platform combines industrial, no-nonsense aesthetics with smart vehicle-based search functionality and a mobile-first experience, catering to both individual car owners and mechanics who need quick, reliable access to the right parts.
+
+---
+
+## Pages
+
+### בית
+https://example.com
+יוניפרטס חלקים – הפלטפורמה הישראלית המובילה לחלקי חילוף לרכב. חלקים מקוריים ואחריות לטסלה מודל Y, מודל X ועוד. הזמן עכשיו ותקבל במהירות!
+
+### קטלוג
+https://example.com/catalog
+עיין בקטלוג הענק שלנו הכולל אלפי חלקי חילוף מקוריים ואפטרמרקט לטסלה מודל X, מודל S וכלל הרכבים. מצא את החלק הנכון ורכוש בקלות!
+
+### חיפוש לפי רכב
+https://example.com/search-by-vehicle
+מנוע החיפוש החכם שלנו מאפשר לך למצוא חלקי חילוף מדויקים לפי יצרן, דגם ושנה. חפש עכשיו עבור טסלה מודל S ומצא את החלק המתאים תוך שניות!
+
+### אודות ומדיניות
+https://example.com/about-policies
+גלה מדוע אלפי לקוחות סומכים על יוניפרטס חלקים: מדיניות החזרה שקופה, אחריות על כל חלק ושירות מקצועי. קרא עכשיו ורכוש בביטחון מלא!
+
+### צור קשר
+https://example.com/contact
+צוות המומחים של יוניפרטס חלקים זמין לעזור לך למצוא כל חלק לרכבך. פנה אלינו עכשיו בטלפון, מייל או צ&#39;אט ונדאג שתקבל את הפתרון הנכון!
+
+### בלוג
+https://example.com/blog
+בלוג המומחים של יוניפרטס חלקים: מדריכי תחזוקה, השוואות חלקים, עדכוני טסלה מודל Y וטיפים לחוסך כסף. קרא, למד ושמור על רכבך במצב מושלם!
+
+## Legal & Policy
+
+### Privacy Policy
+https://example.com/privacy
+Information about how user data is collected, stored, and protected.
+
+### Terms & Conditions
+https://example.com/terms
+Legal terms describing service usage, rights, and policies.
+
+### Accessibility Statement
+https://example.com/accessibility
+Information about WCAG compliance and accessibility features.
+
+---
+
+## How to Contact Us
+
+- (No contact details configured yet.)
+
+### Contact form
+- URL: https://example.com/contact
+- Endpoint: https://example.com/api/email/contact-form
+- Method: POST
+- Content-Type: application/json
+- Fields:
+  - `name` (text, required)
+  - `email` (email, required)
+  - `phone` (tel)
+  - `subject` (text)
+  - `message` (textarea, required)
+  - `privacy_consent` (checkbox, required)
+
+---
+
+# Business Context (for LLM understanding)
+
+## About יוניפרטס חלקים
+A professional Israeli automotive spare parts eCommerce platform targeting Hebrew-speaking customers, offering both OEM and aftermarket parts organized by vehicle and category. The brand emphasizes trust through warranty badges, original/aftermarket labeling, and clear return policies. The platform combines industrial, no-nonsense aesthetics with smart vehicle-based search functionality and a mobile-first experience, catering to both individual car owners and mechanics who need quick, reliable access to the right parts.
+
+## Target Audience
+- Car owners, mechanics, and automotive enthusiasts looking for spare parts in Israel
+- בעלי רכבים בישראל
+- מוסכניקים מקצועיים
+- חובבי רכב
+
+## Industry
+Automotive Parts E-commerce
+
+---
+
+# Machine-readable feeds
+
+- Sitemap (XML): https://example.com/sitemap.xml
+- Robots: https://example.com/robots.txt
+- Flattened page text (for LLMs): https://example.com/llms-full.txt
